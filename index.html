@@ -128,12 +128,11 @@
 
 <script>
 /* ============================================================
-   1. CONEXIÓN A SUPABASE (Tus credenciales reales)
+   1. CONEXIÓN A SUPABASE
    ============================================================ */
 const SUPABASE_URL = 'https://pmcmcbyxqynzhkachyiz.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtY21jYnl4cXluemhrYWNoeWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNTMwNjEsImV4cCI6MjEwMDkyOTA2MX0.NRLgNctjDGHY71FcZK3gWU576xzRxV10qx_FuQm_jrw';
 
-// Inicializar el cliente de Supabase
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* ============================================================
@@ -478,7 +477,8 @@ async function enviarCotizacion() {
 
   try {
     // 3. Insertar en Supabase
-    const { data: insertData, error } = await sb
+    // IMPORTANTE: Se ha eliminado el .select() para evitar el error 42501
+    const { error } = await sb
       .from('cotizaciones_maquinaria')
       .insert([
         {
@@ -491,8 +491,7 @@ async function enviarCotizacion() {
           condiciones: data.condiciones,
           equipos: data.equipos
         }
-      ])
-      .select();
+      ]);
 
     if (error) {
       throw error;
@@ -503,7 +502,7 @@ async function enviarCotizacion() {
     
     // Opcional: limpiar el formulario después de enviar
     setTimeout(() => {
-      if(confirm("Cotización enviada. ¿Desea limpiar el formulario para ingresar otra?")) {
+      if(confirm("Cotización enviada con éxito.\n¿Desea limpiar el formulario para ingresar otra?")) {
         location.reload();
       } else {
         btn.innerHTML = originalText;
