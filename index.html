@@ -47,7 +47,7 @@
 
   .equipo-block { background: #f9fafc; border: 1px solid var(--borde-suave); border-radius: 16px; padding: 16px; margin-bottom: 16px; border-left: 4px solid var(--accent-teal); }
   .equipo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--borde-suave); }
-  .equipo-title { font-weight: 700; color: var(--azul-lascondes); font-size: 15px; }
+  .equipo-title { font-weight: 700; color: var(--azul-lascondes); font-size: 15px; text-transform: uppercase; }
   .btn-remove { background: #fff5f5; color: var(--error-rojo); border: 1px solid #f5c6cb; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
   .btn-remove:hover { background: var(--error-rojo); color: white; }
 
@@ -270,6 +270,9 @@ let contadorEquipos = 0;
 function agregarEquipo() {
   contadorEquipos++;
   const id = contadorEquipos;
+  // Formatear el número de máquina a dos dígitos (01, 02, etc.)
+  const numFormat = String(id).padStart(2, '0');
+  
   const div = document.createElement("div");
   div.className = "equipo-block";
   div.id = `equipo_${id}`;
@@ -283,7 +286,7 @@ function agregarEquipo() {
 
   div.innerHTML = `
     <div class="equipo-header">
-      <span class="equipo-title">Equipo #${id}</span>
+      <span class="equipo-title">Maquinaria ${numFormat}</span>
       <button class="btn-remove" onclick="eliminarEquipo(${id})">✕ Eliminar</button>
     </div>
     
@@ -300,13 +303,17 @@ function agregarEquipo() {
     <div class="especificos" id="especificos_${id}" style="display: none;">
       <div class="specs-tags" id="specs_list_${id}"></div>
       <div class="grid g4" id="campos_dinamicos_${id}"></div>
+      
       <div class="sub-label">Oferta Económica (Valores Netos + IVA)</div>
       <div class="grid g5">
-        <div><label class="required">Precio Normal (Diurno)</label><input type="number" id="precio_normal_${id}" placeholder="$" required></div>
-        <div><label>Precio Nocturno / Festivo</label><input type="number" id="precio_nocturno_${id}" placeholder="Opcional"></div>
+        <div><label class="required">Valor Hora Normal (Diurno)</label><input type="number" id="precio_normal_${id}" placeholder="$" required></div>
+        <div><label>Valor Hora Nocturna</label><input type="number" id="precio_nocturno_${id}" placeholder="Opcional"></div>
+        <div><label>Valor Hora Festiva</label><input type="number" id="precio_festivo_${id}" placeholder="Opcional"></div>
         <div><label>Horas Mínimas</label><input type="number" id="horas_min_${id}" placeholder="Ej: 8"></div>
         <div><label>Costo Traslado (Ida/Vuelta)</label><input type="number" id="traslado_${id}" placeholder="$"></div>
-        <div>
+      </div>
+      <div class="grid g4" style="margin-top: 10px;">
+        <div class="full">
           <label>Plazo Disponibilidad</label>
           <select id="plazo_${id}">
             <option>Inmediata (24 hrs)</option>
@@ -407,6 +414,7 @@ function recolectarDatos() {
       especificaciones: specs,
       precio_normal: document.getElementById(`precio_normal_${id}`).value,
       precio_nocturno: document.getElementById(`precio_nocturno_${id}`).value,
+      precio_festivo: document.getElementById(`precio_festivo_${id}`).value,
       horas_min: document.getElementById(`horas_min_${id}`).value,
       traslado: document.getElementById(`traslado_${id}`).value,
       plazo: document.getElementById(`plazo_${id}`).value,
@@ -429,10 +437,17 @@ function mostrarToast(mensaje, color = 'var(--azul-lascondes)') {
    5. FUNCIÓN PARA GENERAR LA COPIA EN PDF
    ============================================================ */
 function generarPDFCopia(data) {
-  // Crear una nueva ventana
   const ventana = window.open('', '_blank');
   
-  // Armar el HTML con estilos de impresión
+  // Obtener fecha y hora actual en formato Chile
+  const ahora = new Date();
+  const fechaStr = ahora.toLocaleDateString('es-CL');
+  const horaStr = ahora.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  const fechaHoraStr = `${fechaStr} a las ${horaStr} hrs.`;
+
+  // Formateador de moneda
+  const formatMoneda = (val) => val ? '$' + Number(val).toLocaleString('es-CL') : 'No aplica';
+
   const html = `
     <!DOCTYPE html>
     <html lang="es">
@@ -454,7 +469,7 @@ function generarPDFCopia(data) {
         .precios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; background: #fafafa; padding: 8px; border-radius: 4px; }
         .precios div { text-align: center; }
         .precios .val { font-weight: bold; font-size: 13px; color: #27ae60; }
-        .footer { margin-top: 30px; font-size: 10px; text-align: center; color: #999; border-top: 1px solid #eee; padding-top: 10px; }
+        .footer { margin-top: 40px; font-size: 11px; text-align: center; color: #666; border-top: 1px solid #ddd; padding-top: 15px; }
         @media print {
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .section-title { background: #f0f4f8 !important; }
@@ -465,7 +480,6 @@ function generarPDFCopia(data) {
       <div class="header">
         <h1>MUNICIPALIDAD DE LAS CONDES</h1>
         <p>Depto. Gestión de Riesgos y Desastres - Cotización de Maquinaria</p>
-        <p>Fecha de Emisión: ${new Date().toLocaleDateString('es-CL')}</p>
       </div>
 
       <div class="section">
@@ -484,17 +498,20 @@ function generarPDFCopia(data) {
         <div class="section-title">2. EQUIPOS COTIZADOS</div>
         ${data.equipos.map((eq, index) => `
           <div class="equipo">
-            <h3>${index + 1}. ${eq.tipo}</h3>
+            <h3>Maquinaria ${String(index + 1).padStart(2, '0')}: ${eq.tipo}</h3>
             <div class="specs">
               <strong>Especificaciones:</strong> 
               ${Object.entries(eq.especificaciones).map(([k, v]) => `${k}: ${v}`).join(' | ')}
             </div>
-            <div><strong>Plazo de Disponibilidad:</strong> ${eq.plazo}</div>
+            <div style="margin-bottom: 8px;"><strong>Plazo de Disponibilidad:</strong> ${eq.plazo}</div>
             <div class="precios">
-              <div><span style="font-size:10px;color:#666;">Precio Normal</span><br><span class="val">$${Number(eq.precio_normal).toLocaleString('es-CL')}</span></div>
-              <div><span style="font-size:10px;color:#666;">Precio Nocturno</span><br><span class="val">${eq.precio_nocturno ? '$'+Number(eq.precio_nocturno).toLocaleString('es-CL') : 'No aplica'}</span></div>
-              <div><span style="font-size:10px;color:#666;">Costo Traslado</span><br><span class="val">${eq.traslado ? '$'+Number(eq.traslado).toLocaleString('es-CL') : 'No aplica'}</span></div>
+              <div><span style="font-size:10px;color:#666;">Valor Hora Normal</span><br><span class="val">${formatMoneda(eq.precio_normal)}</span></div>
+              <div><span style="font-size:10px;color:#666;">Valor Hora Nocturna</span><br><span class="val">${formatMoneda(eq.precio_nocturno)}</span></div>
+              <div><span style="font-size:10px;color:#666;">Valor Hora Festiva</span><br><span class="val">${formatMoneda(eq.precio_festivo)}</span></div>
               <div><span style="font-size:10px;color:#666;">Mín. Horas</span><br><span class="val">${eq.horas_min || 'No especificado'}</span></div>
+            </div>
+            <div style="text-align: right; margin-top: 8px; font-size: 12px;">
+              <strong>Costo Traslado (Ida/Vuelta):</strong> ${formatMoneda(eq.traslado)}
             </div>
           </div>
         `).join('')}
@@ -512,17 +529,16 @@ function generarPDFCopia(data) {
 
       <div class="footer">
         Documento generado automáticamente por el sistema de cotizaciones.<br>
-        Municipalidad de Las Condes - GRRD
+        Municipalidad de Las Condes - GRRD<br>
+        <strong>Fecha y Hora de Emisión: ${fechaHoraStr}</strong>
       </div>
     </body>
     </html>
   `;
 
-  // Escribir el HTML en la nueva ventana
   ventana.document.write(html);
   ventana.document.close();
 
-  // Esperar a que cargue y abrir el diálogo de impresión
   ventana.onload = () => {
     ventana.focus();
     ventana.print();
@@ -537,7 +553,6 @@ async function enviarCotizacion() {
   const originalText = btn.innerHTML;
   const data = recolectarDatos();
 
-  // 1. Validaciones Básicas
   if (!data.proveedor.razon_social || !data.proveedor.rut || !data.proveedor.email) {
     mostrarToast("❌ Complete los datos obligatorios del proveedor (*)", "#e74c3c");
     return;
@@ -547,7 +562,6 @@ async function enviarCotizacion() {
     return;
   }
 
-  // Validar que los precios no estén vacíos
   let valido = true;
   document.querySelectorAll('input[id^="precio_normal_"]').forEach(inp => {
     if(inp.value === "" && inp.closest('.especificos').style.display !== "none") {
@@ -563,12 +577,10 @@ async function enviarCotizacion() {
     return;
   }
 
-  // 2. Cambiar estado del botón a "Enviando"
   btn.innerHTML = '<span class="spinner"></span> Enviando...';
   btn.disabled = true;
 
   try {
-    // 3. Insertar en Supabase
     const { error } = await sb
       .from('cotizaciones_maquinaria')
       .insert([
@@ -588,13 +600,10 @@ async function enviarCotizacion() {
       throw error;
     }
 
-    // 4. Generar PDF de Copia para el usuario
     generarPDFCopia(data);
 
-    // 5. Éxito
     mostrarToast("✅ ¡Cotización enviada con éxito!", "#27ae60");
     
-    // Opcional: limpiar el formulario después de enviar
     setTimeout(() => {
       if(confirm("Cotización enviada con éxito.\n¿Desea limpiar el formulario para ingresar otra?")) {
         location.reload();
@@ -605,7 +614,6 @@ async function enviarCotizacion() {
     }, 1000);
 
   } catch (error) {
-    // 6. Error (Mostrar en consola y al usuario)
     console.error('Error al guardar en Supabase:', error);
     mostrarToast("❌ Error de conexión. Intente nuevamente.", "#e74c3c");
     btn.innerHTML = originalText;
@@ -613,7 +621,6 @@ async function enviarCotizacion() {
   }
 }
 
-// Iniciar con un bloque de equipo listo al cargar la página
 window.onload = () => { agregarEquipo(); };
 </script>
 </body>
