@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <title>Cotización Arriendo de Maquinaria - Las Condes</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -140,8 +139,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
    ============================================================ */
 const CATALOGO = {
   camion_aljibe: {
-    nombre: "Camión Aljibe",
-    unidad_default: "Hora / Día",
+    nombre: "Camión Aljibe", unidad_default: "Hora / Día",
     specs: ["Capacidad 10 a 20 m3", "Bomba de caudal estándar o alta presión", "Riego trasero y lateral"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -151,8 +149,7 @@ const CATALOGO = {
     ]
   },
   camion_amplirroll: {
-    nombre: "Camión Amplirroll",
-    unidad_default: "Día",
+    nombre: "Camión Amplirroll", unidad_default: "Día",
     specs: ["Camión con contenedor amplirroll", "Operador certificado"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2018" },
@@ -160,8 +157,7 @@ const CATALOGO = {
     ]
   },
   camion_barredor: {
-    nombre: "Camión Barredor",
-    unidad_default: "Día",
+    nombre: "Camión Barredor", unidad_default: "Día",
     specs: ["Equipo barredor de calles", "Operador y sistema de regado"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -169,8 +165,7 @@ const CATALOGO = {
     ]
   },
   camion_pluma: {
-    nombre: "Camión Pluma / Grúa",
-    unidad_default: "Día",
+    nombre: "Camión Pluma / Grúa", unidad_default: "Día",
     specs: ["Capacidad de izaje hasta 20 ton", "Grúa hidráulica", "Estabilizadores"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2018" },
@@ -179,8 +174,7 @@ const CATALOGO = {
     ]
   },
   camion_supersucker: {
-    nombre: "Camión Supersucker (Alta Succión)",
-    unidad_default: "Hora",
+    nombre: "Camión Supersucker (Alta Succión)", unidad_default: "Hora",
     specs: ["Equipo de succión de alta presión", "Operador certificado", "Mangueras y accesorios"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2020" },
@@ -189,8 +183,7 @@ const CATALOGO = {
     ]
   },
   camion_tolva_mayor: {
-    nombre: "Camión Tolva Mayor (> 15 m3)",
-    unidad_default: "Hora / Día",
+    nombre: "Camión Tolva Mayor (> 15 m3)", unidad_default: "Hora / Día",
     specs: ["Año 2016 o superior", "Tracción 6x4 o 4x4", "Capacidad mayor a 15 m3", "Sistema hidráulico de levante"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -200,8 +193,7 @@ const CATALOGO = {
     ]
   },
   camion_tolva_menor: {
-    nombre: "Camión Tolva Menor (< 15 m3)",
-    unidad_default: "Hora / Día",
+    nombre: "Camión Tolva Menor (< 15 m3)", unidad_default: "Hora / Día",
     specs: ["Año 2016 o superior", "Tracción 6x4 o 4x4", "Capacidad menor a 15 m3", "Sistema hidráulico de levante"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -211,8 +203,7 @@ const CATALOGO = {
     ]
   },
   camioneta_hidro: {
-    nombre: "Camioneta + Hidro",
-    unidad_default: "Día",
+    nombre: "Camioneta + Hidro", unidad_default: "Día",
     specs: ["Camioneta equipada con hidrolavadora", "Operador incluido"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2020" },
@@ -220,8 +211,7 @@ const CATALOGO = {
     ]
   },
   cargador_frontal: {
-    nombre: "Cargador Frontal",
-    unidad_default: "Hora",
+    nombre: "Cargador Frontal", unidad_default: "Hora",
     specs: ["Año 2016 o superior", "Potencia adecuada", "Balde de carga"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -229,8 +219,7 @@ const CATALOGO = {
     ]
   },
   excavadora: {
-    nombre: "Excavadora sobre Orugas",
-    unidad_default: "Hora",
+    nombre: "Excavadora sobre Orugas", unidad_default: "Hora",
     specs: ["Año 2016 o superior", "Potencia mínima 150 HP", "Orugas de acero", "Balde de excavación", "Cabina ROPS/FOPS"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2022" },
@@ -239,8 +228,7 @@ const CATALOGO = {
     ]
   },
   hidrojet: {
-    nombre: "Hidrojet",
-    unidad_default: "Hora / Día",
+    nombre: "Hidrojet", unidad_default: "Hora / Día",
     specs: ["Equipo de alta presión para destape de redes", "Operador certificado"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2019" },
@@ -248,8 +236,7 @@ const CATALOGO = {
     ]
   },
   minicargador: {
-    nombre: "Minicargador",
-    unidad_default: "Hora / Día",
+    nombre: "Minicargador", unidad_default: "Hora / Día",
     specs: ["Año 2018 o superior", "Potencia mínima 60 HP", "Balde universal", "Aditamento martillo (opcional)"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2021" },
@@ -258,8 +245,7 @@ const CATALOGO = {
     aditamentos: true
   },
   motoniveladora: {
-    nombre: "Motoniveladora",
-    unidad_default: "Hora",
+    nombre: "Motoniveladora", unidad_default: "Hora",
     specs: ["Año 2016 o superior", "Potencia mínima 200 HP", "Cuchilla niveladora"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2018" },
@@ -267,8 +253,7 @@ const CATALOGO = {
     ]
   },
   retroexcavadora: {
-    nombre: "Retroexcavadora",
-    unidad_default: "Hora",
+    nombre: "Retroexcavadora", unidad_default: "Hora",
     specs: ["Año 2016 o superior", "Tracción 4x4", "Profundidad excavación 4,5 m", "Balde trasero"],
     campos_especificos: [
       { id: "ano", label: "Año de Fabricación", type: "number", placeholder: "2020" },
@@ -377,7 +362,7 @@ function cambiarTipo(id) {
 }
 
 /* ============================================================
-   4. RECOLECTAR DATOS Y ENVIAR A SUPABASE
+   4. RECOLECTAR DATOS
    ============================================================ */
 function recolectarDatos() {
   const proveedor = {
@@ -440,6 +425,113 @@ function mostrarToast(mensaje, color = 'var(--azul-lascondes)') {
   setTimeout(() => t.style.opacity = '0', 3500);
 }
 
+/* ============================================================
+   5. FUNCIÓN PARA GENERAR LA COPIA EN PDF
+   ============================================================ */
+function generarPDFCopia(data) {
+  // Crear una nueva ventana
+  const ventana = window.open('', '_blank');
+  
+  // Armar el HTML con estilos de impresión
+  const html = `
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <title>Cotización - ${data.proveedor.razon_social}</title>
+      <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333; margin: 0; padding: 20px; }
+        .header { text-align: center; border-bottom: 2px solid #1664c0; padding-bottom: 15px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 20px; color: #1664c0; }
+        .header p { margin: 5px 0 0; font-size: 12px; color: #666; }
+        .section { margin-bottom: 20px; }
+        .section-title { background: #f0f4f8; padding: 8px; font-weight: bold; font-size: 14px; border-left: 4px solid #1664c0; margin-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; }
+        .grid div strong { display: inline-block; width: 140px; }
+        .equipo { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px; font-size: 12px; }
+        .equipo h3 { margin: 0 0 8px 0; font-size: 14px; color: #1664c0; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+        .specs { margin-bottom: 8px; color: #555; }
+        .precios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; background: #fafafa; padding: 8px; border-radius: 4px; }
+        .precios div { text-align: center; }
+        .precios .val { font-weight: bold; font-size: 13px; color: #27ae60; }
+        .footer { margin-top: 30px; font-size: 10px; text-align: center; color: #999; border-top: 1px solid #eee; padding-top: 10px; }
+        @media print {
+          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .section-title { background: #f0f4f8 !important; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h1>MUNICIPALIDAD DE LAS CONDES</h1>
+        <p>Depto. Gestión de Riesgos y Desastres - Cotización de Maquinaria</p>
+        <p>Fecha de Emisión: ${new Date().toLocaleDateString('es-CL')}</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">1. DATOS DEL PROVEEDOR</div>
+        <div class="grid">
+          <div><strong>Razón Social:</strong> ${data.proveedor.razon_social}</div>
+          <div><strong>RUT:</strong> ${data.proveedor.rut}</div>
+          <div><strong>Representante:</strong> ${data.proveedor.representante || '-'}</div>
+          <div><strong>Teléfono:</strong> ${data.proveedor.telefono || '-'}</div>
+          <div><strong>Email:</strong> ${data.proveedor.email}</div>
+          <div><strong>Dirección:</strong> ${data.proveedor.direccion || '-'}</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">2. EQUIPOS COTIZADOS</div>
+        ${data.equipos.map((eq, index) => `
+          <div class="equipo">
+            <h3>${index + 1}. ${eq.tipo}</h3>
+            <div class="specs">
+              <strong>Especificaciones:</strong> 
+              ${Object.entries(eq.especificaciones).map(([k, v]) => `${k}: ${v}`).join(' | ')}
+            </div>
+            <div><strong>Plazo de Disponibilidad:</strong> ${eq.plazo}</div>
+            <div class="precios">
+              <div><span style="font-size:10px;color:#666;">Precio Normal</span><br><span class="val">$${Number(eq.precio_normal).toLocaleString('es-CL')}</span></div>
+              <div><span style="font-size:10px;color:#666;">Precio Nocturno</span><br><span class="val">${eq.precio_nocturno ? '$'+Number(eq.precio_nocturno).toLocaleString('es-CL') : 'No aplica'}</span></div>
+              <div><span style="font-size:10px;color:#666;">Costo Traslado</span><br><span class="val">${eq.traslado ? '$'+Number(eq.traslado).toLocaleString('es-CL') : 'No aplica'}</span></div>
+              <div><span style="font-size:10px;color:#666;">Mín. Horas</span><br><span class="val">${eq.horas_min || 'No especificado'}</span></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section">
+        <div class="section-title">3. CONDICIONES COMERCIALES</div>
+        <div class="grid">
+          <div style="grid-column: 1/-1;"><strong>Incluye:</strong> ${data.condiciones.incluye || 'No especificado'}</div>
+          <div><strong>Forma de Pago:</strong> ${data.condiciones.pago || 'No especificado'}</div>
+          <div><strong>Validez:</strong> ${data.condiciones.validez || 'No especificado'}</div>
+          <div style="grid-column: 1/-1;"><strong>Observaciones:</strong> ${data.condiciones.obs || 'Ninguna'}</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Documento generado automáticamente por el sistema de cotizaciones.<br>
+        Municipalidad de Las Condes - GRRD
+      </div>
+    </body>
+    </html>
+  `;
+
+  // Escribir el HTML en la nueva ventana
+  ventana.document.write(html);
+  ventana.document.close();
+
+  // Esperar a que cargue y abrir el diálogo de impresión
+  ventana.onload = () => {
+    ventana.focus();
+    ventana.print();
+  };
+}
+
+/* ============================================================
+   6. ENVIAR A SUPABASE Y GENERAR PDF
+   ============================================================ */
 async function enviarCotizacion() {
   const btn = document.getElementById('btn-enviar');
   const originalText = btn.innerHTML;
@@ -477,7 +569,6 @@ async function enviarCotizacion() {
 
   try {
     // 3. Insertar en Supabase
-    // IMPORTANTE: Se ha eliminado el .select() para evitar el error 42501
     const { error } = await sb
       .from('cotizaciones_maquinaria')
       .insert([
@@ -497,7 +588,10 @@ async function enviarCotizacion() {
       throw error;
     }
 
-    // 4. Éxito
+    // 4. Generar PDF de Copia para el usuario
+    generarPDFCopia(data);
+
+    // 5. Éxito
     mostrarToast("✅ ¡Cotización enviada con éxito!", "#27ae60");
     
     // Opcional: limpiar el formulario después de enviar
@@ -511,7 +605,7 @@ async function enviarCotizacion() {
     }, 1000);
 
   } catch (error) {
-    // 5. Error (Mostrar en consola y al usuario)
+    // 6. Error (Mostrar en consola y al usuario)
     console.error('Error al guardar en Supabase:', error);
     mostrarToast("❌ Error de conexión. Intente nuevamente.", "#e74c3c");
     btn.innerHTML = originalText;
